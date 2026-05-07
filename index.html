@@ -1,310 +1,252 @@
-<!--
-SETUP NOTES (DEMO):
-1) Logo: update <img src="assets/logo.svg"> if needed (your current file appears to be assets/kinimodLogo.svg).
-2) Optional images: place hero/about visuals at /assets/hero.jpg and /assets/about.jpg.
-3) Text content: edit headings/paragraphs in this file section-by-section.
-4) Contact form uses Formspree (free): set FORMSPREE_ENDPOINT in script.js.
--->
 <!DOCTYPE html>
 <html lang="sk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Kinimod  pomáha firmám získať jasný smer, funkčný plán a konzistentnú exekúciu." />
-  <title>Kinimod  | Stratégia, systém, rast</title>
+  <meta name="description" content="Kinimod Partners je strategicke studio pre systemy, rast a tichu exekuciu v modernych firmach." />
+  <meta name="theme-color" content="#090d12" />
+  <title>Kinimod Partners | Strategic Operating Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Preskočiť na obsah</a>
+  <a class="skip-link" href="#main-content">Preskocit na obsah</a>
+  <div class="ambient" aria-hidden="true">
+    <span class="mesh mesh-a"></span>
+    <span class="mesh mesh-b"></span>
+    <span class="mesh mesh-c"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-light" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Domov">
-        <img src="assets/logo.svg" alt="Logo Kinimod " class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-        <span class="brand-fallback" style="display:none;">KP</span>
-        <span class="brand-name">Kinimod </span>
+      <a class="brand" href="#top" aria-label="Kinimod Partners domov">
+        <img src="assets/kinimodLogo.svg" alt="" class="brand-logo" />
+        <span>
+          <strong>Kinimod</strong>
+          <small>Partners</small>
+        </span>
       </a>
 
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Otvoriť navigáciu">
-        <span></span><span></span><span></span>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Otvorit navigaciu">
+        <span></span>
+        <span></span>
       </button>
 
-      <nav id="site-nav" class="site-nav" aria-label="Hlavná navigácia">
-        <a href="#services">Služby</a>
-        <a href="#approach">Spolupráca</a>
-        <a href="#about">O nás</a>
-        <a href="#contact">Kontakt</a>
-        <a class="btn btn-primary nav-cta" href="#contact">Dohodnúť call</a>
+      <nav class="site-nav" id="site-nav" aria-label="Hlavna navigacia">
+        <a href="#practice">Practice</a>
+        <a href="#method">Method</a>
+        <a href="#signals">Signals</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="hero section">
-      <div class="container hero-grid">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-shell">
         <div class="hero-copy reveal">
-          <p class="eyebrow">Strategické tvo pre firmy, ktoré chcú rásť rozumne</p>
-          <h1>Keď máš jasný smer, rast prestane byť náhoda.</h1>
-          <p class="lead">
-            V Kinimod  prepájame stratégiu, implementáciu a každodennú disciplínu.
-            Pomáhame ti rozhodovať sa s väčšou istotou, zaviesť funkčné systémy a posúvať biznis bez chaosu.
+          <p class="eyebrow">Strategic operating studio</p>
+          <h1 id="hero-title">Quiet structure for companies that need sharper momentum.</h1>
+          <p class="hero-lead">
+            Kinimod Partners works at the edge of strategy, operations and brand clarity.
+            We help founders and leadership teams reduce noise, make better calls and turn
+            ambition into an operating rhythm people can actually follow.
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">Chcem konzultáciu</a>
-            <a class="btn btn-ghost" href="#approach">Ako to funguje</a>
-          </div>
-          <p class="trust-line" aria-label="Kľúčové oblasti">Stratégia • Systémy • Výsledky</p>
-        </div>
-        <div class="hero-media reveal">
-          <div class="hero-card hero-proof-carousel" aria-label="Kľúčové čísla a fakty">
-            <div class="hero-slides" aria-live="polite">
-              <article class="hero-slide is-active">
-                <p class="hero-slide-kicker">Spolupráce</p>
-                <p class="hero-slide-metric">35+ firiem</p>
-                <p class="hero-slide-text">Pomáhame tímom od lokálnych značiek po rastúce B2B firmy.</p>
-              </article>
-              <article class="hero-slide">
-                <p class="hero-slide-kicker">Skúsenosti</p>
-                <p class="hero-slide-metric">8+ rokov</p>
-                <p class="hero-slide-text">V stratégii, exekúcii a nastavovaní systémov pre stabilný rast.</p>
-              </article>
-              <article class="hero-slide">
-                <p class="hero-slide-kicker">Portfólio</p>
-                <p class="hero-slide-metric">3 segmenty</p>
-                <p class="hero-slide-text">Služby, e-commerce a tech projekty s dôrazom na jasný positioning.</p>
-              </article>
-              <article class="hero-slide">
-                <p class="hero-slide-kicker">Strategické stretnutia</p>
-                <p class="hero-slide-metric">120+</p>
-                <p class="hero-slide-text">Praktické work sessions, ktoré menia plán na konkrétnu akciu.</p>
-              </article>
-            </div>
-            <div class="hero-slide-dots" aria-label="Navigácia Hero slidera"></div>
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="btn btn-primary magnetic" href="#contact">Open a conversation</a>
+            <a class="btn btn-soft magnetic" href="#practice">View the practice</a>
           </div>
         </div>
+
+        <div class="hero-stage reveal" aria-label="Kinimod operating dashboard">
+          <img class="hero-art" src="assets/kinimod-hero-architecture.png" alt="" aria-hidden="true" />
+          <div class="orbit" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="stage-panel stage-main">
+            <div class="panel-topline">
+              <span>Operating clarity</span>
+              <strong>Live</strong>
+            </div>
+            <div class="signal-rings" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <p class="metric">90</p>
+            <p class="metric-label">day decision cycle</p>
+          </div>
+          <div class="stage-panel stage-card stage-card-a">
+            <span class="chip">Focus</span>
+            <strong>3 priorities</strong>
+            <small>Aligned across leadership, delivery and market narrative.</small>
+          </div>
+          <div class="stage-panel stage-card stage-card-b">
+            <span class="chip">Cadence</span>
+            <strong>Weekly pulse</strong>
+            <small>Clear owners, fast feedback, less drift.</small>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="services">
+    <section class="marquee" aria-label="Areas of work">
+      <div class="marquee-track">
+        <span>Strategy</span><span>Operating systems</span><span>Positioning</span><span>Leadership rhythm</span>
+        <span>Commercial clarity</span><span>Execution design</span><span>Strategy</span><span>Operating systems</span>
+        <span>Positioning</span><span>Leadership rhythm</span><span>Commercial clarity</span><span>Execution design</span>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Services</p>
-          <h2>S čím najčastejšie pomáhame</h2>
+          <p class="eyebrow">The practice</p>
+          <h2>Built for presence, shaped like a real partner.</h2>
+          <p>
+            This website does not need to shout for clients. It should still make the business feel
+            considered, alive and credible when someone checks whether Kinimod exists online.
+          </p>
         </div>
 
-        <div class="pain-points reveal" role="list" aria-label="Najčastejšie výzvy">
-          <p role="listitem">Máš pocit, že tím beží naplno, ale výsledky sa nehýbu?</p>
-          <p role="listitem">Robíte veľa rozhodnutí, no chýba spoločný smer?</p>
-          <p role="listitem">Začínate nové iniciatívy, no nedoťahujete ich do konca?</p>
-          <p role="listitem">Rastie firma, ale procesy nestíhajú realitu?</p>
-          <p role="listitem">Predaj kolíše a značka pôsobí nejednotne?</p>
-        </div>
-
-        <p class="solution reveal">
-          Ak sa v tom spoznávaš, nie si v tom sám. Spolu nastavíme priority, zjednotíme komunikáciu,
-          premeníme plán na konkrétne kroky a zavedieme systém, ktorý drží tempo aj v náročnejších obdobiach.
-        </p>
-
-        <div class="services-grid">
-          <article class="service-card reveal">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 18L10 12L14 16L20 8" stroke="currentColor" stroke-width="1.8"/><path d="M16 8H20V12" stroke="currentColor" stroke-width="1.8"/></svg>
-            </div>
-            <h3>Stratégia a smer</h3>
-            <p>Získaš jasný kompas pre rozhodnutia, priority aj komunikáciu tímu.</p>
-            <ul>
-              <li>Strategické workshopy a mapovanie priorít</li>
-              <li>Rozhodovací rámec pre ďalších 90 dní</li>
-            </ul>
+        <div class="bento-grid">
+          <article class="bento-card bento-large reveal tilt-card">
+            <div class="card-index">01</div>
+            <h3>Strategic reset</h3>
+            <p>
+              We clarify what matters now: the market position, the next operating chapter
+              and the decisions the team has been delaying.
+            </p>
           </article>
-
-          <article class="service-card reveal">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 9H16M8 13H13" stroke="currentColor" stroke-width="1.8"/></svg>
-            </div>
-            <h3>Exekúcia a systémy</h3>
-            <p>Plány meníme na opakovateľný proces, ktorý tím reálne používa.</p>
-            <ul>
-              <li>Nastavenie rytmu práce, KPI a ownershipu</li>
-              <li>Jednoduché procesy, ktoré znižujú chaos</li>
-            </ul>
+          <article class="bento-card image-card reveal tilt-card">
+            <img src="assets/kinimod-cadence-card.png" alt="" loading="lazy" />
+            <div class="card-index">02</div>
+            <h3>Execution rhythm</h3>
+            <p>Priorities become owners, owners become weekly cadence, cadence becomes progress.</p>
           </article>
-
-          <article class="service-card reveal">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 8V12L15 14" stroke="currentColor" stroke-width="1.8"/></svg>
-            </div>
-            <h3>Rast a positioning</h3>
-            <p>Pomáhame ti formulovať hodnotu tak, aby ju trh jasne pochopil.</p>
-            <ul>
-              <li>Spresnenie ponuky a odlíšenia značky</li>
-              <li>Zladenie marketingu, predaja a zákazníckej skúsenosti</li>
-            </ul>
+          <article class="bento-card image-card reveal" aria-hidden="true">
+            <img src="assets/kinimod-positioning-card.png" alt="" loading="lazy" />
           </article>
-
-          <article class="service-card reveal">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M12 4L19 8V12C19 16 16.5 19.5 12 21C7.5 19.5 5 16 5 12V8L12 4Z" stroke="currentColor" stroke-width="1.8"/></svg>
-            </div>
-            <h3>Leadership podpora</h3>
-            <p>Podporíme ťa v tom, aby kľúčové rozhodnutia nezostali len na papieri.</p>
-            <ul>
-              <li>Pravidelná strategická accountability</li>
-              <li>Podpora pri náročných prioritách a zmenách</li>
-            </ul>
+          <article class="bento-card reveal tilt-card">
+            <div class="card-index">03</div>
+            <h3>Positioning layer</h3>
+            <p>Sharper language for what the company does, who it serves and why it is different.</p>
+          </article>
+          <article class="bento-card bento-wide reveal tilt-card">
+            <div class="card-index">04</div>
+            <h3>Operating architecture</h3>
+            <p>
+              A practical system for leadership meetings, KPI visibility and handoffs,
+              designed to survive normal business pressure.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="approach">
+    <section class="section split-section" id="method">
+      <div class="container split-grid">
+        <div class="sticky-copy reveal">
+          <p class="eyebrow">Method</p>
+          <h2>No theatre. Just better signal.</h2>
+          <p>
+            Kinimod keeps strategy close to implementation. The work is calm, direct and measurable:
+            fewer vague initiatives, more decisions that can be owned.
+          </p>
+        </div>
+
+        <div class="process-list">
+          <article class="process-step reveal">
+            <span>01</span>
+            <div>
+              <h3>Map the reality</h3>
+              <p>Commercial model, team constraints, brand perception and operational friction.</p>
+            </div>
+          </article>
+          <article class="process-step reveal">
+            <span>02</span>
+            <div>
+              <h3>Choose the sharp edge</h3>
+              <p>The one place where clarity creates the most movement in the next quarter.</p>
+            </div>
+          </article>
+          <article class="process-step reveal">
+            <span>03</span>
+            <div>
+              <h3>Design the operating rhythm</h3>
+              <p>Simple rituals, decision rights and dashboards that keep people aligned.</p>
+            </div>
+          </article>
+          <article class="process-step reveal">
+            <span>04</span>
+            <div>
+              <h3>Review, refine, repeat</h3>
+              <p>The system improves as the company learns. Strategy stays close to evidence.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="signals">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Approach</p>
-          <h2>Ako spolupráca prebieha</h2>
+          <p class="eyebrow">Signals</p>
+          <h2>What the page should quietly communicate.</h2>
         </div>
-        <div class="timeline">
-          <article class="timeline-step reveal">
-            <span class="step-index">01</span>
-            <h3>Discovery</h3>
-            <p>Pochopíme, kde si dnes, čo ťa brzdí a kde má najväčší zmysel začať.</p>
-          </article>
-          <article class="timeline-step reveal">
-            <span class="step-index">02</span>
-            <h3>Plan</h3>
-            <p>Navrhneme realistický plán s prioritami, zodpovednosťami a jasným rytmom.</p>
-          </article>
-          <article class="timeline-step reveal">
-            <span class="step-index">03</span>
-            <h3>Execution</h3>
-            <p>Ideme krok za krokom, meriame progres a dolaďujeme podľa reality.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section class="section statement">
-      <div class="container reveal">
-        <blockquote>
-          „Rýchlosť bez smeru unaví tím. Smer bez systému nič nezmení.
-          Dlhodobo vyhráva ten, kto má jasnosť, rytmus a disciplínu v exekúcii.“
+        <div class="signal-grid">
+          <article class="signal-card reveal">
+            <strong class="counter" data-target="8" data-suffix="+">0</strong>
+            <span>years around strategy, systems and growth work</span>
+          </article>
+          <article class="signal-card reveal">
+            <strong class="counter" data-target="120" data-suffix="+">0</strong>
+            <span>structured decision sessions and operating reviews</span>
+          </article>
+          <article class="signal-card reveal">
+            <strong class="counter" data-target="3" data-suffix="">0</strong>
+            <span>core layers: market, operations and leadership cadence</span>
+          </article>
+        </div>
+
+        <blockquote class="quote reveal">
+          A business does not always need more motion. Sometimes it needs a cleaner signal,
+          a smaller number of priorities and a rhythm that makes the obvious unavoidable.
         </blockquote>
       </div>
     </section>
 
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="about-copy reveal">
-          <div class="section-head">
-            <p class="eyebrow">About</p>
-            <h2>Partner, ktorý ostáva pri implementácii</h2>
-          </div>
-          <p>
-            Kinimod  nie je o jednorazových odporúčaniach. Staviame spoluprácu na dôvere,
-            transparentnej komunikácii a praktických krokoch, ktoré sa dajú zaviesť do bežného fungovania firmy.
-          </p>
-          <p>
-            Namiesto zbytočnej komplexity volíme jednoduchosť, ktorá funguje.
-            Pomáhame tímom sústrediť energiu na to, čo má reálny dopad na výsledky.
-          </p>
-        </div>
-        <div class="about-media reveal">
-          <img src="assets/kinimodLogo.svg" alt="Práca konzultanta s tímom klienta" loading="lazy" />
-        </div>
-      </div>
-
-      <div class="container stats-row" aria-label="Vybrané metriky spoluprác">
-        <div class="stat-card reveal">
-          <p class="stat-value" data-target="120" data-suffix="+">0</p>
-          <p class="stat-label">Strategických stretnutí</p>
-        </div>
-        <div class="stat-card reveal">
-          <p class="stat-value" data-target="35" data-suffix="+">0</p>
-          <p class="stat-label">Spoluprác s firmami</p>
-        </div>
-        <div class="stat-card reveal">
-          <p class="stat-value" data-target="8" data-suffix=" rokov">0</p>
-          <p class="stat-label">Skúseností v praxi</p>
-        </div>
-        <div class="stat-card reveal">
-          <p class="stat-value" data-target="92" data-suffix="%">0</p>
-          <p class="stat-label">Dlhodobých spoluprác</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="testimonials">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Social proof</p>
-          <h2>Čo hovoria klienti</h2>
-        </div>
-
-        <div class="testimonial-wrap reveal">
-          <button class="carousel-btn prev" aria-label="Predchádzajúci testimonial">←</button>
-          <div class="testimonial-track" aria-live="polite">
-            <article class="testimonial active">
-              <p>„Po troch týždňoch sme mali konečne jasné priority. Tím prestal hasiť a začal doručovať.“</p>
-              <h3>CEO, technologická firma</h3>
-            </article>
-            <article class="testimonial">
-              <p>„Najväčšia hodnota bola v tom, že plán nezostal v prezentácii. Pretavili sme ho do každodennej práce.“</p>
-              <h3>COO, e-commerce značka</h3>
-            </article>
-            <article class="testimonial">
-              <p>„Kinimod nám pomohol zjednotiť vedenie. Rozhodnutia sú rýchlejšie a oveľa konzistentnejšie.“</p>
-              <h3>Managing Partner, služby B2B</h3>
-            </article>
-            <article class="testimonial">
-              <p>„Prestali sme robiť desať vecí naraz. Dnes sa sústredíme na tri, ktoré hýbu výsledkami.“</p>
-              <h3>Founder, kreatívna agentúra</h3>
-            </article>
-            <article class="testimonial">
-              <p>„Vážim si kombináciu nadhľadu a pragmatizmu. Jasný smer, jasné kroky, žiadne divadlo.“</p>
-              <h3>Head of Growth, SaaS startup</h3>
-            </article>
-          </div>
-          <button class="carousel-btn next" aria-label="Ďalší testimonial">→</button>
-        </div>
-
-        <div class="carousel-dots" role="tablist" aria-label="Navigácia testimonialov"></div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="contact">
+    <section class="section contact-section" id="contact">
       <div class="container contact-grid">
         <div class="contact-copy reveal">
-          <div class="section-head">
-            <p class="eyebrow">Contact</p>
-            <h2>Dohodnime si krátky call</h2>
-          </div>
+          <p class="eyebrow">Contact</p>
+          <h2>Online presence, without pretending to be louder than the business is.</h2>
           <p>
-            Ak cítiš, že je čas vniesť do biznisu viac jasnosti a konzistencie,
-            ozvi sa. Krátky úvodný call nám pomôže zistiť, či si sedíme.
+            Kinimod Partners keeps a low public profile. For relevant introductions,
+            send a concise note and context for the conversation.
           </p>
-          <p><strong>Email:</strong> info@kinimod.sk</p>
-          <p>
-            <!-- <a class="linkedin-link" href="#" aria-label="LinkedIn profil Kinimod ">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5a1.56 1.56 0 1 1 0-3.12 1.56 1.56 0 0 1 0 3.12ZM5.5 9.75h2.88V19H5.5V9.75Zm4.69 0h2.76v1.26h.04c.38-.73 1.32-1.5 2.72-1.5 2.91 0 3.45 1.91 3.45 4.39V19H16.3v-4.46c0-1.06-.02-2.42-1.47-2.42-1.48 0-1.71 1.15-1.71 2.35V19h-2.93V9.75Z"/></svg>
-              LinkedIn
-            </a> -->
-          </p>
+          <a class="email-link" href="mailto:info@kinimod.sk">info@kinimod.sk</a>
         </div>
 
-        <form id="contact-form" class="contact-form reveal" novalidate>
-          <label for="name">Meno</label>
-          <input type="text" id="name" name="name" required minlength="2" />
-
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required />
-
-          <label for="message">Správa</label>
-          <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
-
-          <button type="submit" class="btn btn-primary">Odoslať správu</button>
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Meno</label>
+            <input id="name" name="name" type="text" autocomplete="name" required minlength="2" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="message">Sprava</label>
+            <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+          </div>
+          <button class="btn btn-primary magnetic" type="submit">Send note</button>
           <p class="form-feedback" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -313,46 +255,46 @@ SETUP NOTES (DEMO):
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="year"></span> Kinimod .</p>
+      <p><span id="year"></span> Kinimod Partners</p>
       <div class="footer-links">
-        <button class="text-btn" data-modal-open="privacy-modal">Privacy policy</button>
+        <button class="text-btn" data-modal-open="privacy-modal">Privacy</button>
         <button class="text-btn" data-modal-open="terms-modal">Terms</button>
       </div>
     </div>
   </footer>
 
   <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
-    <p>Používame cookies pre funkčnosť a analytiku. Môžeš si vybrať preferencie.</p>
+    <p>We use essential storage for this static site experience. Optional analytics can stay off.</p>
     <div class="cookie-actions">
       <button class="btn btn-primary" data-cookie-action="accept">Accept</button>
-      <button class="btn btn-ghost" data-cookie-action="reject">Reject</button>
-      <button class="btn btn-ghost" data-modal-open="cookie-modal">Preferences</button>
+      <button class="btn btn-soft" data-cookie-action="reject">Reject</button>
+      <button class="btn btn-soft" data-modal-open="cookie-modal">Options</button>
     </div>
   </aside>
 
   <div class="modal" id="privacy-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="privacy-title">
     <div class="modal-card">
-      <h3 id="privacy-title">Privacy policy</h3>
-      <p>Toto je ukážková stránka. Údaje z formulára sa nikam neodosielajú ani neukladajú na server.</p>
-      <button class="btn btn-primary" data-modal-close>Zavrieť</button>
+      <h3 id="privacy-title">Privacy</h3>
+      <p>This is a lightweight presentation site. Contact form data is only sent through the configured form endpoint and is not stored by this static page.</p>
+      <button class="btn btn-primary" data-modal-close>Close</button>
     </div>
   </div>
 
   <div class="modal" id="terms-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="terms-title">
     <div class="modal-card">
       <h3 id="terms-title">Terms</h3>
-      <p>Obsah slúži len na prezentačné účely. Nejde o právne záväznú ponuku služieb.</p>
-      <button class="btn btn-primary" data-modal-close>Zavrieť</button>
+      <p>Content is provided for presentation purposes and does not represent a binding public service offer.</p>
+      <button class="btn btn-primary" data-modal-close>Close</button>
     </div>
   </div>
 
   <div class="modal" id="cookie-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cookie-title">
     <div class="modal-card">
-      <h3 id="cookie-title">Cookie preferences</h3>
+      <h3 id="cookie-title">Cookie options</h3>
       <div class="toggle-row">
-        <span>Functional</span>
+        <span>Essential</span>
         <label class="switch">
-          <input type="checkbox" id="cookie-functional" checked disabled />
+          <input type="checkbox" checked disabled />
           <span></span>
         </label>
       </div>
@@ -363,16 +305,9 @@ SETUP NOTES (DEMO):
           <span></span>
         </label>
       </div>
-      <div class="toggle-row">
-        <span>Marketing</span>
-        <label class="switch">
-          <input type="checkbox" id="cookie-marketing" />
-          <span></span>
-        </label>
-      </div>
       <div class="modal-actions">
-        <button class="btn btn-primary" id="save-cookie-prefs">Uložiť preferencie</button>
-        <button class="btn btn-ghost" data-modal-close>Zavrieť</button>
+        <button class="btn btn-primary" id="save-cookie-prefs">Save</button>
+        <button class="btn btn-soft" data-modal-close>Close</button>
       </div>
     </div>
   </div>

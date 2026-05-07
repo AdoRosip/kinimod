@@ -2,47 +2,43 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xkgrjdkg";
 const RECEIVER_EMAIL_LABEL = "info@kinimod.sk";
-
 const hasFormspreeConfig = !FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID");
-
-if (!hasFormspreeConfig) {
-  console.warn("Formspree endpoint is not configured. Update FORMSPREE_ENDPOINT in script.js");
-}
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.getElementById("site-nav");
+const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
 
-if (navToggle && siteNav) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = siteNav.classList.toggle("is-open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-  });
+function closeNav() {
+  siteNav?.classList.remove("is-open");
+  navToggle?.setAttribute("aria-expanded", "false");
+  document.body.classList.remove("menu-open");
 }
 
-const anchorLinks = document.querySelectorAll('a[href^="#"]:not([href="#"])');
+navToggle?.addEventListener("click", () => {
+  const isOpen = siteNav?.classList.toggle("is-open");
+  navToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+  document.body.classList.toggle("menu-open", Boolean(isOpen));
+});
 
-anchorLinks.forEach((link) => {
+document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach((link) => {
   link.addEventListener("click", (event) => {
     const targetId = link.getAttribute("href");
-    const target = document.querySelector(targetId);
+    const target = targetId ? document.querySelector(targetId) : null;
     if (!target) return;
 
     event.preventDefault();
-    const headerHeight = document.querySelector(".site-header")?.offsetHeight || 0;
-    const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
-
+    const headerOffset = document.querySelector(".site-header")?.offsetHeight || 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerOffset - 12;
     window.scrollTo({ top, behavior: prefersReducedMotion ? "auto" : "smooth" });
-    if (siteNav?.classList.contains("is-open")) {
-      siteNav.classList.remove("is-open");
-      navToggle?.setAttribute("aria-expanded", "false");
-    }
+    closeNav();
   });
 });
 
 const revealElements = document.querySelectorAll(".reveal");
-if (!prefersReducedMotion && "IntersectionObserver" in window) {
+
+if ("IntersectionObserver" in window && !prefersReducedMotion) {
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
@@ -51,233 +47,185 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.15 }
+    { threshold: 0.16 }
   );
 
-  revealElements.forEach((element) => revealObserver.observe(element));
+  revealElements.forEach((element, index) => {
+    element.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+    revealObserver.observe(element);
+  });
 } else {
   revealElements.forEach((element) => element.classList.add("visible"));
 }
 
-const heroSlides = Array.from(document.querySelectorAll(".hero-slide"));
-const heroDotsContainer = document.querySelector(".hero-slide-dots");
-let heroIndex = 0;
-let heroInterval = null;
+const sections = navLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
 
-function updateHeroSlide(index) {
-  if (!heroSlides.length) return;
-  heroIndex = (index + heroSlides.length) % heroSlides.length;
-
-  heroSlides.forEach((slide, idx) => {
-    slide.classList.toggle("is-active", idx === heroIndex);
-  });
-
-  const dots = heroDotsContainer?.querySelectorAll(".hero-dot") || [];
-  dots.forEach((dot, idx) => {
-    dot.classList.toggle("is-active", idx === heroIndex);
-    dot.setAttribute("aria-selected", String(idx === heroIndex));
-  });
-}
-
-function startHeroAutoplay() {
-  if (prefersReducedMotion || heroSlides.length < 2) return;
-  clearInterval(heroInterval);
-  heroInterval = setInterval(() => {
-    updateHeroSlide(heroIndex + 1);
-  }, 5000);
-}
-
-if (heroSlides.length) {
-  if (heroDotsContainer) {
-    heroDotsContainer.innerHTML = "";
-    heroDotsContainer.setAttribute("role", "tablist");
-    heroSlides.forEach((_, idx) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "hero-dot";
-      dot.setAttribute("role", "tab");
-      dot.setAttribute("aria-label", `Zobraziť slide ${idx + 1}`);
-      dot.addEventListener("click", () => {
-        updateHeroSlide(idx);
-        startHeroAutoplay();
+if ("IntersectionObserver" in window && sections.length) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+        });
       });
-      heroDotsContainer.appendChild(dot);
-    });
-  }
+    },
+    { rootMargin: "-38% 0px -52% 0px", threshold: 0.01 }
+  );
 
-  updateHeroSlide(0);
-  startHeroAutoplay();
-
-  const heroCard = document.querySelector(".hero-proof-carousel");
-  heroCard?.addEventListener("mouseenter", () => clearInterval(heroInterval));
-  heroCard?.addEventListener("mouseleave", startHeroAutoplay);
-  heroCard?.addEventListener("focusin", () => clearInterval(heroInterval));
-  heroCard?.addEventListener("focusout", startHeroAutoplay);
+  sections.forEach((section) => sectionObserver.observe(section));
 }
 
-const testimonials = Array.from(document.querySelectorAll(".testimonial"));
-const dotsContainer = document.querySelector(".carousel-dots");
-const prevBtn = document.querySelector(".carousel-btn.prev");
-const nextBtn = document.querySelector(".carousel-btn.next");
-const track = document.querySelector(".testimonial-track");
-let currentSlide = 0;
+const cursorLight = document.querySelector(".cursor-light");
 
-function renderDots() {
-  if (!dotsContainer) return;
-  dotsContainer.innerHTML = "";
-  testimonials.forEach((_, index) => {
-    const dot = document.createElement("button");
-    dot.className = `dot ${index === currentSlide ? "active" : ""}`;
-    dot.type = "button";
-    dot.setAttribute("aria-label", `Prejsť na testimonial ${index + 1}`);
-    dot.addEventListener("click", () => goToSlide(index));
-    dotsContainer.appendChild(dot);
+if (cursorLight && !prefersReducedMotion) {
+  window.addEventListener("pointermove", (event) => {
+    cursorLight.style.setProperty("--x", `${event.clientX}px`);
+    cursorLight.style.setProperty("--y", `${event.clientY}px`);
   });
 }
 
-function goToSlide(index) {
-  if (!testimonials.length) return;
-  currentSlide = (index + testimonials.length) % testimonials.length;
-  testimonials.forEach((slide, idx) => {
-    slide.classList.toggle("active", idx === currentSlide);
+document.querySelectorAll(".tilt-card").forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    if (prefersReducedMotion || window.innerWidth < 760) return;
+    const rect = card.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const rx = ((y / rect.height) - 0.5) * -5;
+    const ry = ((x / rect.width) - 0.5) * 5;
+    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    card.style.setProperty("--mx", `${x}px`);
+    card.style.setProperty("--my", `${y}px`);
   });
 
-  const dots = dotsContainer?.querySelectorAll(".dot") || [];
-  dots.forEach((dot, idx) => dot.classList.toggle("active", idx === currentSlide));
-}
+  card.addEventListener("pointerleave", () => {
+    card.style.transform = "";
+  });
+});
 
-if (testimonials.length) {
-  renderDots();
-  goToSlide(0);
-
-  prevBtn?.addEventListener("click", () => goToSlide(currentSlide - 1));
-  nextBtn?.addEventListener("click", () => goToSlide(currentSlide + 1));
-
-  let touchStartX = 0;
-  let touchEndX = 0;
-
-  track?.addEventListener("touchstart", (event) => {
-    touchStartX = event.changedTouches[0].screenX;
+document.querySelectorAll(".magnetic").forEach((button) => {
+  button.addEventListener("pointermove", (event) => {
+    if (prefersReducedMotion || window.innerWidth < 760) return;
+    const rect = button.getBoundingClientRect();
+    const x = (event.clientX - rect.left - rect.width / 2) * 0.18;
+    const y = (event.clientY - rect.top - rect.height / 2) * 0.18;
+    button.style.transform = `translate(${x}px, ${y}px)`;
   });
 
-  track?.addEventListener("touchend", (event) => {
-    touchEndX = event.changedTouches[0].screenX;
-    const deltaX = touchEndX - touchStartX;
-    if (Math.abs(deltaX) < 40) return;
-    if (deltaX < 0) goToSlide(currentSlide + 1);
-    if (deltaX > 0) goToSlide(currentSlide - 1);
+  button.addEventListener("pointerleave", () => {
+    button.style.transform = "";
   });
-}
+});
 
-const stats = document.querySelectorAll(".stat-value");
-let statsAnimated = false;
+const counters = document.querySelectorAll(".counter");
+let countersAnimated = false;
 
-function animateStat(element) {
+function animateCounter(element) {
   const target = Number(element.dataset.target || 0);
   const suffix = element.dataset.suffix || "";
-  const duration = 1200;
+  const duration = 1100;
   const start = performance.now();
 
   function update(now) {
     const progress = Math.min((now - start) / duration, 1);
-    const value = Math.floor(progress * target);
-    element.textContent = `${value}${suffix}`;
+    const eased = 1 - Math.pow(1 - progress, 3);
+    element.textContent = `${Math.round(eased * target)}${suffix}`;
     if (progress < 1) requestAnimationFrame(update);
   }
 
   requestAnimationFrame(update);
 }
 
-if (stats.length && "IntersectionObserver" in window) {
-  const statsObserver = new IntersectionObserver(
+if (counters.length && "IntersectionObserver" in window) {
+  const counterObserver = new IntersectionObserver(
     (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting || statsAnimated) return;
-        stats.forEach((stat) => {
-          if (prefersReducedMotion) {
-            stat.textContent = `${stat.dataset.target || "0"}${stat.dataset.suffix || ""}`;
-          } else {
-            animateStat(stat);
-          }
-        });
-        statsAnimated = true;
+      if (countersAnimated || !entries.some((entry) => entry.isIntersecting)) return;
+      counters.forEach((counter) => {
+        if (prefersReducedMotion) {
+          counter.textContent = `${counter.dataset.target || "0"}${counter.dataset.suffix || ""}`;
+          return;
+        }
+        animateCounter(counter);
       });
+      countersAnimated = true;
     },
-    { threshold: 0.4 }
+    { threshold: 0.35 }
   );
 
-  statsObserver.observe(stats[0]);
+  counterObserver.observe(counters[0]);
 }
 
 const contactForm = document.getElementById("contact-form");
 const formFeedback = document.querySelector(".form-feedback");
 
-if (contactForm && formFeedback) {
-  contactForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+contactForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!formFeedback) return;
 
-    const name = contactForm.name.value.trim();
-    const email = contactForm.email.value.trim();
-    const message = contactForm.message.value.trim();
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
+  const formData = new FormData(contactForm);
+  const name = String(formData.get("name") || "").trim();
+  const email = String(formData.get("email") || "").trim();
+  const message = String(formData.get("message") || "").trim();
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  const submitButton = contactForm.querySelector('button[type="submit"]');
 
-    if (name.length < 2) {
-      formFeedback.textContent = "Prosím, zadaj meno (min. 2 znaky).";
-      return;
+  if (name.length < 2) {
+    formFeedback.textContent = "Please add your name.";
+    return;
+  }
+
+  if (!emailOk) {
+    formFeedback.textContent = "Please add a valid email.";
+    return;
+  }
+
+  if (message.length < 10) {
+    formFeedback.textContent = "Please add a little more context.";
+    return;
+  }
+
+  if (!hasFormspreeConfig) {
+    formFeedback.textContent = "The form is ready, but the endpoint is not configured.";
+    return;
+  }
+
+  try {
+    if (submitButton) submitButton.disabled = true;
+    formFeedback.textContent = "Sending...";
+
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify({
+        from_name: name,
+        from_email: email,
+        message,
+        receiver: RECEIVER_EMAIL_LABEL,
+        _subject: `New Kinimod website note from ${name}`,
+        _replyto: email,
+        source: "kinimod-cover-site"
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error(`Form submission failed with status ${response.status}`);
     }
-    if (!emailOk) {
-      formFeedback.textContent = "Prosím, zadaj platný email.";
-      return;
-    }
-    if (message.length < 10) {
-      formFeedback.textContent = "Správa by mala mať aspoň 10 znakov.";
-      return;
-    }
 
-    if (!hasFormspreeConfig) {
-      formFeedback.textContent = "Formulár je pripravený, ale chýba Formspree endpoint v script.js.";
-      return;
-    }
+    contactForm.reset();
+    formFeedback.textContent = "Sent. Thank you.";
+  } catch (error) {
+    console.error("Form send failed:", error);
+    formFeedback.textContent = "Could not send. Please email info@kinimod.sk directly.";
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+  }
+});
 
-    try {
-      if (submitBtn) submitBtn.disabled = true;
-      formFeedback.textContent = "Odosielam správu...";
-
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          from_name: name,
-          from_email: email,
-          message,
-          receiver: RECEIVER_EMAIL_LABEL,
-          _subject: `Nový dopyt z webu od ${name} (${email})`,
-          _replyto: email,
-          source: "kinimod-web-form"
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error(`Form submission failed with status ${response.status}`);
-      }
-
-      formFeedback.textContent = "Ďakujeme, správa bola odoslaná. Ozveme sa čoskoro.";
-      contactForm.reset();
-    } catch (error) {
-      formFeedback.textContent = "Nepodarilo sa odoslať správu. Skús to prosím o chvíľu znova.";
-      console.error("Formspree send failed:", error);
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-    }
-  });
-}
-
-const openModalButtons = document.querySelectorAll("[data-modal-open]");
-const closeModalButtons = document.querySelectorAll("[data-modal-close]");
 const modals = document.querySelectorAll(".modal");
 
 function openModal(id) {
@@ -285,6 +233,7 @@ function openModal(id) {
   if (!modal) return;
   modal.classList.add("show");
   modal.setAttribute("aria-hidden", "false");
+  modal.querySelector("button, [href], input, textarea")?.focus();
 }
 
 function closeModal(modal) {
@@ -292,14 +241,14 @@ function closeModal(modal) {
   modal.setAttribute("aria-hidden", "true");
 }
 
-openModalButtons.forEach((button) => {
+document.querySelectorAll("[data-modal-open]").forEach((button) => {
   button.addEventListener("click", () => {
-    const id = button.getAttribute("data-modal-open");
-    if (id) openModal(id);
+    const modalId = button.getAttribute("data-modal-open");
+    if (modalId) openModal(modalId);
   });
 });
 
-closeModalButtons.forEach((button) => {
+document.querySelectorAll("[data-modal-close]").forEach((button) => {
   button.addEventListener("click", () => {
     const modal = button.closest(".modal");
     if (modal) closeModal(modal);
@@ -314,6 +263,7 @@ modals.forEach((modal) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
+  closeNav();
   modals.forEach((modal) => {
     if (modal.classList.contains("show")) closeModal(modal);
   });
@@ -322,70 +272,35 @@ document.addEventListener("keydown", (event) => {
 const COOKIE_KEY = "kp_cookie_choice";
 const COOKIE_PREFS_KEY = "kp_cookie_prefs";
 const cookieBanner = document.getElementById("cookie-banner");
-const cookieActions = document.querySelectorAll("[data-cookie-action]");
 const analyticsToggle = document.getElementById("cookie-analytics");
-const marketingToggle = document.getElementById("cookie-marketing");
-const savePrefsBtn = document.getElementById("save-cookie-prefs");
-
-function hideCookieBanner() {
-  cookieBanner?.classList.remove("show");
-}
-
-function showCookieBanner() {
-  cookieBanner?.classList.add("show");
-}
 
 function setCookieChoice(choice, prefs = null) {
   localStorage.setItem(COOKIE_KEY, choice);
-  if (prefs) {
-    localStorage.setItem(COOKIE_PREFS_KEY, JSON.stringify(prefs));
-  }
-  hideCookieBanner();
-}
-
-function loadCookiePrefs() {
-  const raw = localStorage.getItem(COOKIE_PREFS_KEY);
-  if (!raw) return;
-
-  try {
-    const prefs = JSON.parse(raw);
-    if (analyticsToggle) analyticsToggle.checked = Boolean(prefs.analytics);
-    if (marketingToggle) marketingToggle.checked = Boolean(prefs.marketing);
-  } catch {
-    localStorage.removeItem(COOKIE_PREFS_KEY);
-  }
+  if (prefs) localStorage.setItem(COOKIE_PREFS_KEY, JSON.stringify(prefs));
+  cookieBanner?.classList.remove("show");
 }
 
 if (!localStorage.getItem(COOKIE_KEY)) {
-  showCookieBanner();
+  cookieBanner?.classList.add("show");
 }
 
-loadCookiePrefs();
+try {
+  const prefs = JSON.parse(localStorage.getItem(COOKIE_PREFS_KEY) || "{}");
+  if (analyticsToggle) analyticsToggle.checked = Boolean(prefs.analytics);
+} catch {
+  localStorage.removeItem(COOKIE_PREFS_KEY);
+}
 
-cookieActions.forEach((button) => {
+document.querySelectorAll("[data-cookie-action]").forEach((button) => {
   button.addEventListener("click", () => {
     const action = button.getAttribute("data-cookie-action");
-    if (action === "accept") {
-      setCookieChoice("accepted", { functional: true, analytics: true, marketing: true });
-      if (analyticsToggle) analyticsToggle.checked = true;
-      if (marketingToggle) marketingToggle.checked = true;
-    }
-    if (action === "reject") {
-      setCookieChoice("rejected", { functional: true, analytics: false, marketing: false });
-      if (analyticsToggle) analyticsToggle.checked = false;
-      if (marketingToggle) marketingToggle.checked = false;
-    }
+    if (action === "accept") setCookieChoice("accepted", { essential: true, analytics: true });
+    if (action === "reject") setCookieChoice("rejected", { essential: true, analytics: false });
   });
 });
 
-savePrefsBtn?.addEventListener("click", () => {
-  const prefs = {
-    functional: true,
-    analytics: Boolean(analyticsToggle?.checked),
-    marketing: Boolean(marketingToggle?.checked)
-  };
-
-  setCookieChoice("custom", prefs);
-  const cookieModal = document.getElementById("cookie-modal");
-  if (cookieModal) closeModal(cookieModal);
+document.getElementById("save-cookie-prefs")?.addEventListener("click", () => {
+  setCookieChoice("custom", { essential: true, analytics: Boolean(analyticsToggle?.checked) });
+  const modal = document.getElementById("cookie-modal");
+  if (modal) closeModal(modal);
 });
